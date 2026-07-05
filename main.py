@@ -6,7 +6,7 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-
+#change
 def main():
     print("Hello from langchain-course!")
     information = """
@@ -89,8 +89,8 @@ Although more complex, it may prove to be a worthwhile investment to build multi
         input_variables=["information"], template=summary_template
     )
 
-    llm = ChatOpenAI(temperature=0, model="gpt-5")
-    #llm = ChatOllama(temperature=0, model="gemma2:latest")
+    #llm = ChatOpenAI(temperature=0, model="gpt-5")
+    llm = ChatOllama(temperature=0, model="gemma2:latest")
     chain = summary_prompt_template | llm
     response = chain.invoke(input={"information": information})
     print(response.content)
